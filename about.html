@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Мета каталогу вправ, інструкція користування та часті запитання.">
+  <title>Про проєкт – Каталог вправ</title>
+  <link rel="icon" href="favicon.ico">
+  <link rel="stylesheet" href="css/main.css">
+</head>
+<body>
+  <header id="top" class="site-header">
+    <p><strong>Каталог вправ для тренувань</strong></p>
+    <p>Автор: Мусієнко Вадим, ІН-42/1.</p>
+    <img class="site-header__avatar" src="images/avatar.jpg" width="200" height="133" alt="Фото автора сторінки">
+    <nav class="site-nav" aria-label="Основна навігація">
+      <ul>
+        <li><a href="index.html">Каталог</a></li>
+        <li><a href="about.html" aria-current="page">Про проєкт</a></li>
+      </ul>
+    </nav>
+    <form class="site-header__search" role="search" action="index.html" method="get">
+      <label class="visually-hidden" for="site-search">Пошук вправи</label>
+      <input class="form__field" type="search" id="site-search" name="search">
+      <button class="button" type="submit">Знайти</button>
+    </form>
+  </header>
+  <main>
+    <h1>Про проєкт</h1>
+    <p>Мета каталогу – допомогти обрати вправу та виконати її правильно.</p>
+    <section>
+      <h2>Як користуватися каталогом</h2>
+      <ol>
+        <li>Відкрийте каталог.</li>
+        <li>Знайдіть потрібну групу м’язів.</li>
+        <li>Оберіть вправу за назвою.</li>
+        <li>Прочитайте опис і виберіть навантаження.</li>
+      </ol>
+    </section>
+    <section>
+      <h2>Майбутні можливості</h2>
+      <ul>
+        <li>Фільтрація та сортування вправ</li>
+        <li>Реєстрація та вхід</li>
+        <li>Позначення виконаних вправ</li>
+      </ul>
+    </section>
+    <section>
+      <h2>Відео: техніка присідань</h2>
+      <video controls width="640" height="360" preload="metadata" poster="media/preview.jpg">
+        <source src="media/technique.webm" type="video/webm">
+        <source src="media/technique.mp4" type="video/mp4">
+        <track kind="captions" src="media/technique.uk.vtt" srclang="uk" label="Українська" default>
+        <p>Ваш браузер не відтворює відео. <a href="media/technique.mp4">Завантажте відеофайл</a>.</p>
+      </video>
+    </section>
+    <section>
+      <h2>Часті запитання</h2>
+      <details class="faq" name="faq">
+        <summary>Чи потрібен спортзал?</summary>
+        <p>Більшість вправ можна виконувати вдома, для підтягувань потрібна перекладина.</p>
+      </details>
+      <details class="faq" name="faq">
+        <summary>Як часто тренуватися?</summary>
+        <p>Новачкам зазвичай радять 2–3 рази на тиждень із днями відпочинку.</p>
+      </details>
+      <details class="faq" name="faq">
+        <summary>Що робити, якщо болить?</summary>
+        <p>Припиніть вправу та зверніться до фахівця.</p>
+      </details>
+    </section>
+    <address>Автор проєкту: <a href="mailto:student@example.com">student@example.com</a></address>
+  </main>
+  <footer id="contacts" class="site-footer">
+    <p>© <time datetime="2026">2026</time> Мусієнко Вадим</p>
+    <p><a href="admin.html">Адміністрування</a></p>
+    <p><a href="#top">Нагору</a></p>
+  </footer>
+</body>
+</html>

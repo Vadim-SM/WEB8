@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Навчальна імітація адміністрування каталогу вправ.">
+  <title>Адміністрування – Каталог вправ</title>
+  <link rel="icon" href="favicon.ico">
+  <link rel="stylesheet" href="css/main.css">
+</head>
+<body>
+  <header id="top" class="site-header">
+    <p><strong>Каталог вправ для тренувань</strong></p>
+    <p>Автор: Мусієнко Вадим, ІН-42/1.</p>
+    <img class="site-header__avatar" src="images/avatar.jpg" width="200" height="133" alt="Фото автора сторінки">
+    <nav class="site-nav" aria-label="Основна навігація">
+      <ul>
+        <li><a href="index.html">Каталог</a></li>
+        <li><a href="about.html">Про проєкт</a></li>
+      </ul>
+    </nav>
+    <form class="site-header__search" role="search" action="index.html" method="get">
+      <label class="visually-hidden" for="site-search">Пошук вправи</label>
+      <input class="form__field" type="search" id="site-search" name="search">
+      <button class="button" type="submit">Знайти</button>
+    </form>
+  </header>
+  <main>
+    <h1>Адміністрування каталогу</h1>
+    <p>Ця сторінка є навчальною імітацією адміністративного інтерфейсу. Посилання в підвалі та перевірка полів у браузері не захищають дані: контроль доступу й остаточна перевірка виконуються на сервері.</p>
+    <section>
+      <h2>Вправи каталогу</h2>
+      <p>На цьому етапі кожне посилання «Редагувати» відкриває одну навчальну форму для присідань.</p>
+      <table class="table">
+        <caption>Вправи каталогу</caption>
+        <thead>
+          <tr><th scope="col">Назва</th><th scope="col">Група м’язів</th><th scope="col">Тривалість</th><th scope="col">Стан</th><th scope="col">Дії</th></tr>
+        </thead>
+        <tbody>
+          <tr>
+            <th scope="row">Присідання</th>
+            <td>Ноги</td>
+            <td><data value="60">60 с</data></td>
+            <td>Виконано</td>
+            <td><div class="actions"><a href="admin-edit.html">Редагувати Присідання</a></div></td>
+          </tr>
+          <tr>
+            <th scope="row">Віджимання</th>
+            <td>Груди</td>
+            <td><data value="40">40 с</data></td>
+            <td>Виконано</td>
+            <td><div class="actions"><a href="admin-edit.html">Редагувати Віджимання</a></div></td>
+          </tr>
+          <tr>
+            <th scope="row">Планка</th>
+            <td>Прес</td>
+            <td><data value="45">45 с</data></td>
+            <td>Не виконано</td>
+            <td><div class="actions"><a href="admin-edit.html">Редагувати Планка</a></div></td>
+          </tr>
+          <tr>
+            <th scope="row">Підтягування</th>
+            <td>Спина</td>
+            <td><data value="30">30 с</data></td>
+            <td>Не виконано</td>
+            <td><div class="actions"><a href="admin-edit.html">Редагувати Підтягування</a></div></td>
+          </tr>
+          <tr>
+            <th scope="row">Жим гантелей угору</th>
+            <td>Плечі</td>
+            <td><data value="45">45 с</data></td>
+            <td>Не виконано</td>
+            <td><div class="actions"><a href="admin-edit.html">Редагувати Жим гантелей угору</a></div></td>
+          </tr>
+          <tr>
+            <th scope="row">Берпі</th>
+            <td>Все тіло</td>
+            <td><data value="30">30 с</data></td>
+            <td>Виконано</td>
+            <td><div class="actions"><a href="admin-edit.html">Редагувати Берпі</a></div></td>
+          </tr>
+        </tbody>
+      </table>
+    </section>
+    <section>
+      <h2>Додати вправу</h2>
+    <form class="form" id="add-form" method="get">
+
+      <fieldset class="form__group">
+        <legend class="form__legend">Основні дані</legend>
+        <p>
+          <label for="add-title">Назва</label>
+          <input class="form__field" type="text" id="add-title" name="title" required minlength="2" maxlength="60">
+        </p>
+        <p>
+          <label for="add-code">Код вправи</label>
+          <input class="form__field" type="text" id="add-code" name="code" required pattern="[A-Z]{2}-[0-9]{3}" aria-describedby="add-code-hint">
+        </p>
+        <p class="form__hint" id="add-code-hint">Формат: дві великі латинські літери, дефіс і три цифри, наприклад EX-001.</p>
+        <p>
+          <label for="add-category">Група м’язів</label>
+          <select class="form__field" id="add-category" name="category" required>
+          <option value="">Оберіть групу</option>
+          <option value="legs">Ноги</option>
+          <option value="chest">Груди</option>
+          <option value="core">Прес</option>
+          <option value="back">Спина</option>
+          <option value="shoulders">Плечі</option>
+          <option value="full">Все тіло</option>
+          </select>
+        </p>
+        <p>
+          <label for="add-image">Зображення</label>
+          <input class="form__field" type="url" id="add-image" name="image" aria-describedby="add-image-hint">
+        </p>
+        <p class="form__hint" id="add-image-hint">Повна адреса картинки, наприклад https://example.com/squat.jpg. Поле не обов’язкове.</p>
+      </fieldset>
+      <fieldset class="form__group">
+        <legend class="form__legend">Параметри</legend>
+        <fieldset class="form__group form__group--row">
+        <legend class="form__legend">Рівень складності</legend>
+        <label class="form__choice"><input type="radio" name="level" value="beginner" required> Початковий</label>
+        <label class="form__choice"><input type="radio" name="level" value="medium"> Середній</label>
+        <label class="form__choice"><input type="radio" name="level" value="high"> Високий</label>
+        </fieldset>
+        <p>
+          <label for="add-duration">Тривалість, секунд</label>
+          <input class="form__field" type="number" id="add-duration" name="duration" required min="5" max="600" step="1">
+        </p>
+        <p>
+          <label for="add-reps">Кількість повторень</label>
+          <input class="form__field" type="number" id="add-reps" name="reps" required min="1" max="100" step="1" aria-describedby="add-reps-hint">
+        </p>
+        <p class="form__hint" id="add-reps-hint">Ціле число від 1 до 100.</p>
+        <p>
+          <label for="add-addedAt">Дата додавання</label>
+          <input class="form__field" type="date" id="add-addedAt" name="addedAt" required min="2024-01-01" max="2027-12-31" aria-describedby="add-date-hint">
+        </p>
+        <p class="form__hint" id="add-date-hint">Дата від 2024-01-01 до 2027-12-31.</p>
+      </fieldset>
+      <fieldset class="form__group">
+        <legend class="form__legend">Опис і стан</legend>
+        <p>
+          <label for="add-description">Опис техніки</label>
+          <textarea class="form__field" id="add-description" name="description" maxlength="500"></textarea>
+        </p>
+        <p>
+          <label class="form__choice"><input type="checkbox" name="done" value="true"> Виконано</label>
+        </p>
+      </fieldset>
+      <p class="form__actions">
+        <button class="button" type="submit">Додати</button>
+        <button class="button button--secondary" type="reset">Очистити</button>
+      </p>
+    </form>
+    </section>
+  </main>
+  <footer id="contacts" class="site-footer">
+    <p>© <time datetime="2026">2026</time> Мусієнко Вадим</p>
+    <p><a href="admin.html">Адміністрування</a></p>
+    <p><a href="#top">Нагору</a></p>
+  </footer>
+</body>
+</html>

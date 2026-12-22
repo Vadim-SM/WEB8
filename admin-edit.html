@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Форма редагування вправи «Присідання».">
+  <title>Редагування: Присідання – Каталог вправ</title>
+  <link rel="icon" href="favicon.ico">
+  <link rel="stylesheet" href="css/main.css">
+</head>
+<body>
+  <header id="top" class="site-header">
+    <p><strong>Каталог вправ для тренувань</strong></p>
+    <p>Автор: Мусієнко Вадим, ІН-42/1.</p>
+    <img class="site-header__avatar" src="images/avatar.jpg" width="200" height="133" alt="Фото автора сторінки">
+    <nav class="site-nav" aria-label="Основна навігація">
+      <ul>
+        <li><a href="index.html">Каталог</a></li>
+        <li><a href="about.html">Про проєкт</a></li>
+      </ul>
+    </nav>
+    <form class="site-header__search" role="search" action="index.html" method="get">
+      <label class="visually-hidden" for="site-search">Пошук вправи</label>
+      <input class="form__field" type="search" id="site-search" name="search">
+      <button class="button" type="submit">Знайти</button>
+    </form>
+  </header>
+  <main>
+    <nav class="breadcrumbs" aria-label="Хлібні крихти">
+      <ol>
+        <li><a href="admin.html">Адміністрування</a></li>
+        <li aria-current="page">Редагування: Присідання</li>
+      </ol>
+    </nav>
+    <h1>Редагування: Присідання</h1>
+    <form class="form" id="edit-form" method="get">
+      <input type="hidden" name="id" value="1">
+      <fieldset class="form__group">
+        <legend class="form__legend">Основні дані</legend>
+        <p>
+          <label for="edit-title">Назва</label>
+          <input class="form__field" type="text" id="edit-title" name="title" required minlength="2" maxlength="60" value="Присідання">
+        </p>
+        <p>
+          <label for="edit-code">Код вправи</label>
+          <input class="form__field" type="text" id="edit-code" name="code" required pattern="[A-Z]{2}-[0-9]{3}" aria-describedby="edit-code-hint" value="EX-001">
+        </p>
+        <p class="form__hint" id="edit-code-hint">Формат: дві великі латинські літери, дефіс і три цифри, наприклад EX-001.</p>
+        <p>
+          <label for="edit-category">Група м’язів</label>
+          <select class="form__field" id="edit-category" name="category" required>
+          <option value="">Оберіть групу</option>
+          <option value="legs" selected>Ноги</option>
+          <option value="chest">Груди</option>
+          <option value="core">Прес</option>
+          <option value="back">Спина</option>
+          <option value="shoulders">Плечі</option>
+          <option value="full">Все тіло</option>
+          </select>
+        </p>
+        <p>
+          <label for="edit-image">Зображення</label>
+          <input class="form__field" type="url" id="edit-image" name="image" aria-describedby="edit-image-hint" value="https://example.com/squat.jpg">
+        </p>
+        <p class="form__hint" id="edit-image-hint">Повна адреса картинки, наприклад https://example.com/squat.jpg. Поле не обов’язкове.</p>
+      </fieldset>
+      <fieldset class="form__group">
+        <legend class="form__legend">Параметри</legend>
+        <fieldset class="form__group form__group--row">
+        <legend class="form__legend">Рівень складності</legend>
+        <label class="form__choice"><input type="radio" name="level" value="beginner" checked required> Початковий</label>
+        <label class="form__choice"><input type="radio" name="level" value="medium"> Середній</label>
+        <label class="form__choice"><input type="radio" name="level" value="high"> Високий</label>
+        </fieldset>
+        <p>
+          <label for="edit-duration">Тривалість, секунд</label>
+          <input class="form__field" type="number" id="edit-duration" name="duration" required min="5" max="600" step="1" value="60">
+        </p>
+        <p>
+          <label for="edit-reps">Кількість повторень</label>
+          <input class="form__field" type="number" id="edit-reps" name="reps" required min="1" max="100" step="1" aria-describedby="edit-reps-hint" value="15">
+        </p>
+        <p class="form__hint" id="edit-reps-hint">Ціле число від 1 до 100.</p>
+        <p>
+          <label for="edit-addedAt">Дата додавання</label>
+          <input class="form__field" type="date" id="edit-addedAt" name="addedAt" required min="2024-01-01" max="2027-12-31" aria-describedby="edit-date-hint" value="2026-12-01">
+        </p>
+        <p class="form__hint" id="edit-date-hint">Дата від 2024-01-01 до 2027-12-31.</p>
+      </fieldset>
+      <fieldset class="form__group">
+        <legend class="form__legend">Опис і стан</legend>
+        <p>
+          <label for="edit-description">Опис техніки</label>
+          <textarea class="form__field" id="edit-description" name="description" maxlength="500">Ноги на ширині плечей, спина рівна. Відводьте таз назад і опускайтеся до паралелі стегон з підлогою.</textarea>
+        </p>
+        <p>
+          <label class="form__choice"><input type="checkbox" name="done" value="true" checked> Виконано</label>
+        </p>
+      </fieldset>
+      <p class="form__actions">
+        <button class="button" type="submit">Зберегти зміни</button>
+        <button class="button button--secondary" type="reset">Скасувати зміни</button>
+      </p>
+    </form>
+    <p><a href="admin.html">Повернутися до адміністрування</a></p>
+  </main>
+  <footer id="contacts" class="site-footer">
+    <p>© <time datetime="2026">2026</time> Мусієнко Вадим</p>
+    <p><a href="admin.html">Адміністрування</a></p>
+    <p><a href="#top">Нагору</a></p>
+  </footer>
+</body>
+</html>
